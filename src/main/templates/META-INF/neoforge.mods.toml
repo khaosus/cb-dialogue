@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/khaosus/cb-dialogue/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+displayURL="https://github.com/khaosus/cb-dialogue"
+# Works with or without the mod on the other side: players without it get clickable chat.
+displayTest="IGNORE_ALL_VERSION"
+description='''
+NPC conversations in a dialogue box instead of chat. Long speeches come in pages, many answers scroll, topics fold into their own list, and everything said is in a history you can scroll back through. The game keeps running and chat stays usable.
+
+Servers decide what is said: from datapack dialogue trees (conditions, actions, topics, costs, cooldowns) or from their own mods through a small API. Players without the mod get the same conversation as clickable chat, so it is safe to add to any server.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

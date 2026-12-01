@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "CB Dialogue example: /cbdialogue open @s cbdialogue_example:archivist"
+  }
+}

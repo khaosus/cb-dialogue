@@ -1,0 +1,64 @@
+{
+  "@speaker": {"name": "Archivist Quill", "color": "#7FB8E6"},
+  "@max_distance": 8,
+  "@topics": {
+    "tide_clocks": {"node": "about_tide_clocks", "label": "The tide clocks"},
+    "lanterns": "about_lanterns",
+    "brass_owls": {"node": "about_owls", "label": "Brass owls"},
+    "old_maps": {"node": "about_maps", "label": "Old maps"},
+    "bells": "about_bells",
+    "the_flood": {"node": "about_flood", "label": "The flood year"}
+  },
+  "root": {
+    "lines": [
+      {"first_of": [
+        {"text": "Back again, %player%? The shelves have not moved since you left. I checked twice.", "if": {"visited": "root"}},
+        "Ah, a visitor. Mind the third step, it creaks, and mind the ledgers, they bite."
+      ]},
+      {"text": "Quill turns a page so old it sounds like dry leaves, then looks up over her spectacles.", "style": "narration"},
+      "Everything this town ever wrote down ends up on these shelves sooner or later: harbour tolls, birth notices, recipes for soup nobody makes any more, and at least four arguments about whose turn it was to wind the tide clocks. Ask me about any of it. I have read all of it, some of it twice, and one shelf of it far more often than was good for me."
+    ],
+    "options": [
+      {"label": "I brought the ledger you asked for.", "kind": "quest", "if": {"no_topic": "the_flood"}, "next": "ledger"},
+      {"label": "Tell me everything you know.", "actions": [{"topic": ["tide_clocks", "lanterns", "brass_owls", "old_maps", "bells", "the_flood"]}], "next": "taught"},
+      {"label": "Sell me a copy of the harbour map.", "cost": {"xp_levels": 3}, "next": "map"},
+      {"label": "Could you mend this torn page for me?", "cooldown": {"key": "archivist_mend", "seconds": 120}, "next": "mended"},
+      {"label": "Could you please explain, in as much detail as you can possibly manage, exactly how the old tide clocks under the harbour kept time during the season the moon stayed hidden behind the storm?", "next": "long_answer"},
+      {"label": "Who else works here?", "next": "staff"},
+      {"label": "What is the oldest thing on these shelves?", "next": "oldest"},
+      {"label": "Do you ever leave the archive?", "next": "leave"},
+      {"label": "Goodbye."}
+    ]
+  },
+  "ledger": {
+    "lines": ["Splendid. Put it on the pile with the others. No, the other pile. Thank you."],
+    "options": [{"label": "Back", "next": "root"}, {"label": "Goodbye."}]
+  },
+  "taught": {
+    "lines": [
+      "Everything? We would be here until the tide clocks stop. Here is a start: I have written the topics in your notebook.",
+      {"text": "She scribbles six words into the margin of your notebook without asking.", "style": "narration"}
+    ],
+    "options": [{"label": "Back", "next": "root"}]
+  },
+  "map": {"lines": ["Three levels, paid. Here, and do not fold it along the harbour, it tears there."], "options": [{"label": "Back", "next": "root"}]},
+  "mended": {"lines": ["There. Good as new, or at least as good as old. Come back in two minutes if you tear another."], "options": [{"label": "Back", "next": "root"}]},
+  "long_answer": {
+    "lines": [
+      "The tide clocks did not need the moon at all. That is the trick nobody believes. Each clock is a tall copper tank with a float inside, and the float rises and falls with the sea through a narrow pipe in the harbour wall, so it moves as the water moves, moon or no moon.",
+      "The float pulls a chain, the chain turns a drum, and the drum moves the hands. When the storm hid the moon that winter, the sea kept on rising and falling all the same, because the moon was still there pulling at it. You simply could not see it doing so.",
+      "What did go wrong was the silt. The storm stirred up so much mud that the narrow pipes choked, the floats stuck, and for nine days every tide clock in town said it was a quarter past four. The bakers opened at a quarter past four every single hour. It was, by every account in the ledgers, the best-fed week in the town's history.",
+      {"text": "She taps a ledger. The spine reads THE QUARTER PAST FOUR WEEK.", "style": "narration"}
+    ],
+    "options": [{"label": "Back", "next": "root"}, {"label": "Goodbye."}]
+  },
+  "staff": {"lines": ["Just me, and the owl. The owl does not count, it only files things under O."], "options": [{"label": "Back", "next": "root"}]},
+  "oldest": {"lines": ["A shopping list. Eggs, rope, more rope. We think it was for the first bridge."], "options": [{"label": "Back", "next": "root"}]},
+  "leave": {"lines": ["On Tuesdays. To buy more ink."], "options": [{"label": "Back", "next": "root"}]},
+  "about_tide_clocks": {"lines": ["Copper tanks, floats and chains. Ask me the long version if you have an afternoon."], "options": [{"label": "Back", "next": "root"}]},
+  "about_lanterns": {"lines": ["Every lantern on the harbour wall is numbered. Number nine has never worked."], "options": [{"label": "Back", "next": "root"}]},
+  "about_owls": {"lines": ["Clockwork owls, made to guard the archive. They mostly guard the biscuits."], "options": [{"label": "Back", "next": "root"}]},
+  "about_maps": {"lines": ["The oldest map shows the harbour two streets further inland. The sea has been busy."], "options": [{"label": "Back", "next": "root"}]},
+  "about_bells": {"lines": ["One bell for fog, two for storms, three for soup. Nobody remembers who added the soup."], "options": [{"label": "Back", "next": "root"}]},
+  "about_flood": {"lines": ["The year the archive floated. We still find ledgers in the attic with fish in them."], "options": [{"label": "Back", "next": "root"}]}
+}

@@ -1,0 +1,20 @@
+{
+  "cbdialogue.screen": "Conversation",
+  "cbdialogue.configuration.title": "CB Dialogue",
+  "cbdialogue.config.text_speed": "Text speed",
+  "cbdialogue.config.text_speed.tooltip": "How fast text appears. INSTANT shows each line at once.",
+  "cbdialogue.config.position": "Box position",
+  "cbdialogue.config.position.tooltip": "AUTO: at the bottom, moved right of the chat when there is room, so chat stays readable.",
+  "cbdialogue.config.max_width": "Box width",
+  "cbdialogue.config.max_width.tooltip": "Widest the dialogue box gets. Narrower lines are easier to read.",
+  "cbdialogue.config.portrait": "Speaker portrait",
+  "cbdialogue.config.portrait.tooltip": "Show the speaker beside the text.",
+  "cbdialogue.config.group_topics": "Group topics",
+  "cbdialogue.config.group_topics.tooltip": "Put 4 or more \"Ask about\" topics in their own list.",
+  "cbdialogue.config.sounds": "Sounds",
+  "cbdialogue.config.sounds.tooltip": "Quiet clicks when text continues and when you answer.",
+  "cbdialogue.config.hints": "Key hints",
+  "cbdialogue.config.hints.tooltip": "Show the key hints along the bottom of the box.",
+  "cbdialogue.config.animations": "Animations",
+  "cbdialogue.config.animations.tooltip": "Slide the box in when a conversation starts."
+}

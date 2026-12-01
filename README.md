@@ -4,7 +4,7 @@ NPC conversations in a dialogue box instead of chat, for NeoForge 1.21.1.
 
 Long speeches come in pages instead of filling the screen. Many answers scroll. "Ask about" topics fold into their own list. Everything said is in a history you can scroll back through. The game keeps running, and chat stays usable: press T to talk to people mid-conversation and the dialogue comes back when you're done.
 
-Servers decide what is said. Write dialogue trees in a datapack (conditions, actions, topics, prices, cooldowns), or build conversations from your own mod through a small API. **Players without the mod get the same conversation as clickable chat**, so the mod is safe to add to any server, and safe for players to have on servers that don't use it.
+Servers decide what is said. Write dialogue trees in a datapack (conditions, actions, topics, prices, cooldowns), and bind them to any entity. Mod developers can also call it from their own mods through a small API. **Players without the mod get the same conversation as clickable chat**, so the mod is safe to add to any server, and safe for players to have on servers that don't use it.
 
 ![A greeting with the speaker's portrait](docs/screenshots/01-greeting-portrait.png)
 

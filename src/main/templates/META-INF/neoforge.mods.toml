@@ -14,7 +14,7 @@ displayTest="IGNORE_ALL_VERSION"
 description='''
 NPC conversations in a dialogue box instead of chat. Long speeches come in pages, many answers scroll, topics fold into their own list, and everything said is in a history you can scroll back through. The game keeps running and chat stays usable.
 
-Servers decide what is said: from datapack dialogue trees (conditions, actions, topics, costs, cooldowns) or from their own mods through a small API. Players without the mod get the same conversation as clickable chat, so it is safe to add to any server.
+Servers decide what is said with datapack dialogue trees (conditions, actions, topics, costs, cooldowns) bound to any entity. Mod developers can also call it from their own mods through a small API. Players without the mod get the same conversation as clickable chat, so it is safe to add to any server.
 '''
 
 [[dependencies.${mod_id}]]

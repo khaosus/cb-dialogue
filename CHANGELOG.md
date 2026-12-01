@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.6
+
+- **Fix:** per-player dialogue data (flags, topics, cooldowns, visited nodes) now survives death. Before, it was reset when the player died or left the End. Existing data is moved over when it is next used.
+- **Grab:** `"@grab"` on a tree makes entities bound to it start the conversation when a player walks within range, as if they had clicked. Once per player by default, or once per approach with a cooldown, with an optional condition. Bound entities are tracked as they load, so it costs nothing where unused.
+- `/cbdialogue bind` says when the tree grabs.
+- `"visited": "@opened"` holds once the player has had the tree open.
+
 ## 1.0.4 (first public release)
 
 - **Dialogue box:**

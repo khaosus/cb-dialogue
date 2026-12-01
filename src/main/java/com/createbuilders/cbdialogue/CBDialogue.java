@@ -45,6 +45,8 @@ public final class CBDialogue {
         NeoForge.EVENT_BUS.addListener(CBDialogue::onLogout);
         NeoForge.EVENT_BUS.addListener(CBDialogue::onStopped);
         NeoForge.EVENT_BUS.addListener(CBDialogue::onInteract);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) -> com.createbuilders.cbdialogue.server.Grabs.track(e.getEntity()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent e) -> com.createbuilders.cbdialogue.server.Grabs.untrack(e.getEntity()));
         if (FMLEnvironment.dist == Dist.CLIENT) com.createbuilders.cbdialogue.client.ClientInit.init(modBus, container);
     }
 
@@ -71,7 +73,10 @@ public final class CBDialogue {
     }
 
     private static void onTick(ServerTickEvent.Post event) {
-        if (event.getServer().getTickCount() % 10 == 0) Sessions.tick(event.getServer());
+        if (event.getServer().getTickCount() % 10 == 0) {
+            Sessions.tick(event.getServer());
+            com.createbuilders.cbdialogue.server.Grabs.tick();
+        }
     }
 
     private static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
@@ -84,6 +89,7 @@ public final class CBDialogue {
     private static void onStopped(ServerStoppedEvent event) {
         Sessions.clear();
         Engine.clear();
+        com.createbuilders.cbdialogue.server.Grabs.clear();
     }
 
     /** Right-click an entity bound with /cbdialogue bind. */

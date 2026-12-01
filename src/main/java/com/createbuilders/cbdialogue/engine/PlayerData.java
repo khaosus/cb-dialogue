@@ -15,10 +15,23 @@ public final class PlayerData {
 
     private PlayerData() {}
 
+    /** NeoForge copies only this part of a player's persistent data to the new player after death (or the End exit). */
+    private static final String PERSISTED = "PlayerPersisted";
+
     private static CompoundTag root(ServerPlayer p) {
         CompoundTag data = p.getPersistentData();
-        if (!data.contains(ROOT, Tag.TAG_COMPOUND)) data.put(ROOT, new CompoundTag());
-        return data.getCompound(ROOT);
+        if (!data.contains(PERSISTED, Tag.TAG_COMPOUND)) data.put(PERSISTED, new CompoundTag());
+        CompoundTag kept = data.getCompound(PERSISTED);
+        if (!kept.contains(ROOT, Tag.TAG_COMPOUND)) {
+            // Up to 1.0.5 it lived outside PlayerPersisted and was lost on death: move what is left.
+            if (data.contains(ROOT, Tag.TAG_COMPOUND)) {
+                kept.put(ROOT, data.getCompound(ROOT));
+                data.remove(ROOT);
+            } else {
+                kept.put(ROOT, new CompoundTag());
+            }
+        }
+        return kept.getCompound(ROOT);
     }
 
     private static CompoundTag sub(ServerPlayer p, String key) {

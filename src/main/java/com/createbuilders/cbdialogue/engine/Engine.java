@@ -58,6 +58,9 @@ public final class Engine {
 
     private Engine() {}
 
+    /** Pseudo node counted each time a tree is opened ("visited": "@opened" also works in conditions). */
+    public static final String OPENED = "@opened";
+
     // ------------------------------------------------------------------ opening
 
     /**
@@ -75,6 +78,7 @@ public final class Engine {
         }
         if (NeoForge.EVENT_BUS.post(new DialogueEvent.Open(p, treeId, speakerEntity)).isCanceled()) return false;
         Speaker sv = speaker != null ? speaker : defaultSpeaker(tree, speakerEntity);
+        PlayerData.visit(p, treeId + "/" + OPENED);   // @grab "once"; root itself may redirect elsewhere
         goTo(p, tree, "root", speakerEntity, sv, 0, false);
         return true;
     }

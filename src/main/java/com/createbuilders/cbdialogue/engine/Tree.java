@@ -25,6 +25,9 @@ import java.util.Set;
  *   "@legacy": true,        lines are "§c[Name]§r text" chat strings: the [Name] becomes the speaker,
  *                           and a line starting with §7 is narration
  *   "@max_distance": 8,     walk further than this from the speaker and the conversation ends
+ *   "@grab": {"range": 3},  entities bound to this tree start the conversation when a player walks this close
+ *                           ("once": true (default) = only if the player has never had this tree open;
+ *                           "cooldown_seconds": 300 when once is false; "if": {...} = only when this holds)
  *   "root": {
  *     "redirect": [{"if": {...}, "to": "other"}],
  *     "lines": ["text", {"text": "...", "if": {...}, "speaker": "Gasket", "style": "narration"},
@@ -40,7 +43,10 @@ import java.util.Set;
  * Text is a string (with § codes and %player%/%npc%) or a JSON text component.
  */
 public record Tree(ResourceLocation id, @Nullable String speakerName, int speakerColor, boolean legacy, double maxDistance,
-                   Map<String, Node> nodes, Map<String, Topic> topics, List<String> problems, JsonObject raw) {
+                   @Nullable Grab grab, Map<String, Node> nodes, Map<String, Topic> topics, List<String> problems, JsonObject raw) {
+
+    /** "@grab": a bound entity pulls a player who comes within range into the conversation (Grabs). */
+    public record Grab(double range, boolean once, long cooldownMs, @Nullable JsonObject cond) {}
 
     public record Node(List<Line> lines, List<OptionDef> options, List<Redirect> redirects, @Nullable Boolean topics) {}
 
@@ -83,6 +89,22 @@ public record Tree(ResourceLocation id, @Nullable String speakerName, int speake
         }
         boolean legacy = root.has("@legacy") && root.get("@legacy").getAsBoolean();
         double maxDist = root.has("@max_distance") ? root.get("@max_distance").getAsDouble() : 8;
+        Grab grab = null;
+        if (root.has("@grab")) {
+            JsonElement g = root.get("@grab");
+            if (g.isJsonPrimitive()) grab = new Grab(g.getAsDouble(), true, 300_000, null);
+            else if (g.isJsonObject()) {
+                JsonObject go = g.getAsJsonObject();
+                grab = new Grab(go.has("range") ? go.get("range").getAsDouble() : 3,
+                        !go.has("once") || go.get("once").getAsBoolean(),
+                        (long) (1000 * (go.has("cooldown_seconds") ? go.get("cooldown_seconds").getAsDouble() : 300)),
+                        go.has("if") && go.get("if").isJsonObject() ? go.getAsJsonObject("if") : null);
+            } else probs.add(id + " @grab: a range in blocks or {\"range\", \"once\", \"cooldown_seconds\", \"if\"}");
+            if (grab != null && (grab.range() <= 0 || grab.range() > 16)) {
+                probs.add(id + " @grab: range must be above 0 and at most 16");
+                grab = null;
+            }
+        }
 
         Map<String, Topic> topics = new LinkedHashMap<>();
         if (root.has("@topics")) {
@@ -139,7 +161,7 @@ public record Tree(ResourceLocation id, @Nullable String speakerName, int speake
         }
         for (Topic t : topics.values()) if (!nodes.containsKey(t.node())) probs.add(id + ": topic '" + t.id() + "' answers with missing node '" + t.node() + "'");
         if (!nodes.containsKey("root")) probs.add(id + ": no \"root\" node (where every conversation starts)");
-        return new Tree(id, sName, sColor, legacy, maxDist, Map.copyOf(nodes), topics, List.copyOf(probs), root);
+        return new Tree(id, sName, sColor, legacy, maxDist, grab, Map.copyOf(nodes), topics, List.copyOf(probs), root);
     }
 
     private static Line line(JsonElement le, List<String> probs, String where) {

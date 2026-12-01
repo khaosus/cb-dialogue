@@ -57,8 +57,10 @@ public final class Commands {
                                             Entity e = EntityArgument.getEntity(c, "entity");
                                             ResourceLocation id = ResourceLocationArgument.getId(c, "tree");
                                             e.getPersistentData().putString(CBDialogue.BIND_KEY, id.toString());
+                                            Grabs.track(e);
+                                            var t = Trees.get(id);
                                             ok(c, "Right-clicking " + e.getName().getString() + " now opens " + id
-                                                    + (Trees.get(id) == null ? " (no such tree loaded yet)" : "") + ".");
+                                                    + (t == null ? " (no such tree loaded yet)" : t.grab() != null ? " (and it grabs players within " + t.grab().range() + " blocks)" : "") + ".");
                                             return 1;
                                         }))))
                 .then(literal("unbind").requires(s -> s.hasPermission(2))
@@ -66,6 +68,7 @@ public final class Commands {
                                 .executes(c -> {
                                     Entity e = EntityArgument.getEntity(c, "entity");
                                     e.getPersistentData().remove(CBDialogue.BIND_KEY);
+                                    Grabs.untrack(e);
                                     ok(c, e.getName().getString() + " no longer opens a dialogue.");
                                     return 1;
                                 })))

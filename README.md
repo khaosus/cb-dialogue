@@ -61,6 +61,8 @@ Open a tree with a command, or bind it to any entity so right-clicking that enti
 /cbdialogue bind <entity> mypack:archivist      (unbind <entity> to undo)
 ```
 
+Add `"@grab": 3` to the tree and a bound entity also starts the conversation when a player walks within 3 blocks.
+
 There is a complete example in [`examples/cbdialogue-example`](examples/cbdialogue-example). Copy the folder into `world/datapacks`, then run `/reload` and `/cbdialogue open @s cbdialogue_example:archivist`.
 
 ```json
@@ -100,6 +102,7 @@ There is a complete example in [`examples/cbdialogue-example`](examples/cbdialog
 | `@speaker` | Who talks when there is no speaker entity: `"Name"` or `{"name", "color": "#RRGGBB"}`. With a speaker entity, its name is used unless this is set |
 | `@topics` | Topic id -> the node that answers it (`"node"` or `{"node", "label"}`). A topic shows as an answer once the player knows it (action `topic`) |
 | `@max_distance` | Blocks the player may walk from the speaker before the conversation ends (default 8, 0 = never) |
+| `@grab` | Entities bound to this tree start the conversation when a player walks this close, as if clicked: `3` or `{"range": 3, "once": true, "cooldown_seconds": 300, "if": {...}}`. `once` (default `true`): only if the player has never had this tree open. Otherwise once per approach, at most every `cooldown_seconds`. Never mid-conversation, through a wall or right after joining. Range up to 16 |
 | `@legacy` | Lines are chat strings like `"§c[Name]§r text"`: the `[Name]` becomes the speaker, and a line starting with `§7` is narration |
 
 **Nodes.** Every other key is a node. A conversation starts at `root`.
